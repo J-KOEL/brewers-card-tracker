@@ -101,8 +101,9 @@ def fetch_prospect_stats(player_name: str, season: int) -> dict:
         "group": "hitting",
         "sportIds": "1,11,12,13,14,16",
     }
-    stats_resp = requests.get(stats_url, params=params, timeout=10).json()
-    splits = stats_resp.get("stats", [{}])[0].get("splits", [])
+stats_resp = requests.get(stats_url, params=params, timeout=10).json()
+stats_list = stats_resp.get("stats", [])
+splits = stats_list[0].get("splits", []) if stats_list else []
 
     if not splits:
         return {
